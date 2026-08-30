@@ -5,35 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Warbirds | هواپیماهای جنگی</title>
+    <title>WAR BIRDS | پایگاه هواپیماهای جنگی</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- نوار بالای سایت -->
     <header class="navbar">
-
-        <div class="logo">
-            ✈️ WAR<span>BIRDS</span>
-        </div>
+        <a href="#" class="logo">✈ WAR<span>BIRDS</span></a>
 
         <nav>
             <a href="#home">خانه</a>
-            <a href="#aircraft">هواپیماها</a>
+            <a href="#aircraft">جنگنده‌ها</a>
             <a href="#about">درباره</a>
         </nav>
-
     </header>
 
 
-    <!-- بخش اصلی -->
     <section id="home" class="hero">
 
-        <div class="hero-content">
+        <div class="hero-glow"></div>
 
-            <p class="small-title">MILITARY AVIATION DATABASE</p>
+        <div class="hero-content">
+            <div class="badge">MILITARY AVIATION DATABASE</div>
 
             <h1>
                 دنیای
@@ -42,80 +37,79 @@
 
             <p>
                 مشخصات و اطلاعات جنگنده‌های معروف جهان
-                را در یکجا مشاهده کنید.
+                در یک پایگاه مدرن و ساده
             </p>
 
             <a href="#aircraft" class="hero-button">
-                مشاهده هواپیماها 🚀
+                مشاهده جنگنده‌ها
+                <span>→</span>
             </a>
-
         </div>
+
+        <div class="hero-grid"></div>
 
     </section>
 
 
-    <!-- هواپیماها -->
     <main id="aircraft">
 
-        <div class="section-title">
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">AIRCRAFT DATABASE</p>
+                <h2>جنگنده‌های <span>برتر</span></h2>
+            </div>
 
-            <p>OUR COLLECTION</p>
-
-            <h2>
-                جنگنده‌های <span>برتر</span>
-            </h2>
-
-            <div class="line"></div>
-
-        </div>
+            <div class="aircraft-count">
+                <strong id="count">5</strong>
+                <small>جنگنده</small>
+            </div>
+        </section>
 
 
-        <!-- جستجو -->
-        <div class="search-container">
-
+        <div class="search-box">
+            <span>⌕</span>
             <input
                 type="text"
                 id="search"
-                placeholder="🔎 نام هواپیما را جستجو کنید..."
+                placeholder="جستجوی نام جنگنده..."
+                autocomplete="off"
             >
-
         </div>
 
 
-        <!-- کارت‌ها -->
         <section id="aircraft-list">
 
 
-            <!-- F-22 -->
             <article class="aircraft-card">
 
-                <div class="image-container">
-
+                <div class="card-image">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/1/1b/F-22_Raptor.jpg"
                         alt="F-22 Raptor"
                     >
 
-                    <span class="generation">
-                        نسل پنجم
-                    </span>
-
+                    <div class="generation">GEN 5</div>
                 </div>
 
-                <div class="card-content">
+                <div class="card-body">
 
-                    <h3>F-22 Raptor</h3>
+                    <div class="card-top">
+                        <div>
+                            <p class="country">🇺🇸 آمریکا</p>
+                            <h3>F-22 Raptor</h3>
+                        </div>
 
-                    <p class="country">🇺🇸 آمریکا</p>
+                        <span class="number">01</span>
+                    </div>
 
                     <div class="stats">
 
-                        <div>
-                            <span>سرعت</span>
-                            <strong>2,410 km/h</strong>
+                        <div class="stat">
+                            <span>حداکثر سرعت</span>
+                            <strong>2,410 <small>km/h</small></strong>
                         </div>
 
-                        <div>
+                        <div class="stat">
                             <span>ورود به خدمت</span>
                             <strong>2005</strong>
                         </div>
@@ -123,49 +117,49 @@
                     </div>
 
                     <p class="description">
-                        جنگندهٔ برتری هوایی نسل پنجم آمریکا
-                        با فناوری پنهان‌کاری و مانورپذیری بالا.
+                        جنگنده برتری هوایی نسل پنجم آمریکا با
+                        فناوری پنهان‌کاری و مانورپذیری بالا.
                     </p>
 
                     <button onclick="showInfo('F-22 Raptor')">
-                        اطلاعات بیشتر
+                        مشاهده اطلاعات
+                        <span>↗</span>
                     </button>
 
                 </div>
-
             </article>
 
 
-            <!-- F-35 -->
             <article class="aircraft-card">
 
-                <div class="image-container">
-
+                <div class="card-image">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/0/09/US_Air_Force_F-35A_Lightning_II.jpg"
                         alt="F-35 Lightning II"
                     >
 
-                    <span class="generation">
-                        نسل پنجم
-                    </span>
-
+                    <div class="generation">GEN 5</div>
                 </div>
 
-                <div class="card-content">
+                <div class="card-body">
 
-                    <h3>F-35 Lightning II</h3>
+                    <div class="card-top">
+                        <div>
+                            <p class="country">🇺🇸 آمریکا</p>
+                            <h3>F-35 Lightning II</h3>
+                        </div>
 
-                    <p class="country">🇺🇸 آمریکا</p>
+                        <span class="number">02</span>
+                    </div>
 
                     <div class="stats">
 
-                        <div>
-                            <span>سرعت</span>
-                            <strong>1,930 km/h</strong>
+                        <div class="stat">
+                            <span>حداکثر سرعت</span>
+                            <strong>1,930 <small>km/h</small></strong>
                         </div>
 
-                        <div>
+                        <div class="stat">
                             <span>ورود به خدمت</span>
                             <strong>2015</strong>
                         </div>
@@ -173,49 +167,49 @@
                     </div>
 
                     <p class="description">
-                        جنگندهٔ چندمنظورهٔ نسل پنجم با
-                        فناوری پنهان‌کاری و سامانه‌های پیشرفته.
+                        جنگنده چندمنظوره نسل پنجم با فناوری
+                        پنهان‌کاری و سامانه‌های پیشرفته.
                     </p>
 
                     <button onclick="showInfo('F-35 Lightning II')">
-                        اطلاعات بیشتر
+                        مشاهده اطلاعات
+                        <span>↗</span>
                     </button>
 
                 </div>
-
             </article>
 
 
-            <!-- SU-30 -->
             <article class="aircraft-card">
 
-                <div class="image-container">
-
+                <div class="card-image">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/9/9b/Sukhoi_Su-30SM.jpg"
                         alt="Su-30"
                     >
 
-                    <span class="generation">
-                        نسل 4++
-                    </span>
-
+                    <div class="generation">GEN 4++</div>
                 </div>
 
-                <div class="card-content">
+                <div class="card-body">
 
-                    <h3>Su-30</h3>
+                    <div class="card-top">
+                        <div>
+                            <p class="country">🇷🇺 روسیه</p>
+                            <h3>Su-30</h3>
+                        </div>
 
-                    <p class="country">🇷🇺 روسیه</p>
+                        <span class="number">03</span>
+                    </div>
 
                     <div class="stats">
 
-                        <div>
-                            <span>سرعت</span>
-                            <strong>2,120 km/h</strong>
+                        <div class="stat">
+                            <span>حداکثر سرعت</span>
+                            <strong>2,120 <small>km/h</small></strong>
                         </div>
 
-                        <div>
+                        <div class="stat">
                             <span>ورود به خدمت</span>
                             <strong>1990s</strong>
                         </div>
@@ -223,49 +217,49 @@
                     </div>
 
                     <p class="description">
-                        جنگندهٔ چندمنظورهٔ دو موتوره با
-                        برد عملیاتی و مانورپذیری بالا.
+                        جنگنده چندمنظوره دو موتوره با برد عملیاتی
+                        و مانورپذیری بالا.
                     </p>
 
                     <button onclick="showInfo('Su-30')">
-                        اطلاعات بیشتر
+                        مشاهده اطلاعات
+                        <span>↗</span>
                     </button>
 
                 </div>
-
             </article>
 
 
-            <!-- SU-57 -->
             <article class="aircraft-card">
 
-                <div class="image-container">
-
+                <div class="card-image">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/7/70/Sukhoi_Su-57.jpg"
                         alt="Su-57"
                     >
 
-                    <span class="generation">
-                        نسل پنجم
-                    </span>
-
+                    <div class="generation">GEN 5</div>
                 </div>
 
-                <div class="card-content">
+                <div class="card-body">
 
-                    <h3>Su-57</h3>
+                    <div class="card-top">
+                        <div>
+                            <p class="country">🇷🇺 روسیه</p>
+                            <h3>Su-57</h3>
+                        </div>
 
-                    <p class="country">🇷🇺 روسیه</p>
+                        <span class="number">04</span>
+                    </div>
 
                     <div class="stats">
 
-                        <div>
-                            <span>سرعت</span>
-                            <strong>2,135 km/h</strong>
+                        <div class="stat">
+                            <span>حداکثر سرعت</span>
+                            <strong>2,135 <small>km/h</small></strong>
                         </div>
 
-                        <div>
+                        <div class="stat">
                             <span>ورود به خدمت</span>
                             <strong>2020</strong>
                         </div>
@@ -273,49 +267,49 @@
                     </div>
 
                     <p class="description">
-                        جنگندهٔ چندمنظورهٔ نسل پنجم روسیه
-                        با طراحی پنهان‌کار و مانورپذیری بالا.
+                        جنگنده چندمنظوره نسل پنجم روسیه با
+                        طراحی پنهان‌کار و مانورپذیری بالا.
                     </p>
 
                     <button onclick="showInfo('Su-57')">
-                        اطلاعات بیشتر
+                        مشاهده اطلاعات
+                        <span>↗</span>
                     </button>
 
                 </div>
-
             </article>
 
 
-            <!-- GRIPEN -->
             <article class="aircraft-card">
 
-                <div class="image-container">
-
+                <div class="card-image">
                     <img
                         src="https://upload.wikimedia.org/wikipedia/commons/5/5e/JAS_39_Gripen_in_flight.jpg"
                         alt="JAS 39 Gripen"
                     >
 
-                    <span class="generation">
-                        نسل 4+
-                    </span>
-
+                    <div class="generation">GEN 4+</div>
                 </div>
 
-                <div class="card-content">
+                <div class="card-body">
 
-                    <h3>JAS 39 Gripen</h3>
+                    <div class="card-top">
+                        <div>
+                            <p class="country">🇸🇪 سوئد</p>
+                            <h3>JAS 39 Gripen</h3>
+                        </div>
 
-                    <p class="country">🇸🇪 سوئد</p>
+                        <span class="number">05</span>
+                    </div>
 
                     <div class="stats">
 
-                        <div>
-                            <span>سرعت</span>
-                            <strong>2,125 km/h</strong>
+                        <div class="stat">
+                            <span>حداکثر سرعت</span>
+                            <strong>2,125 <small>km/h</small></strong>
                         </div>
 
-                        <div>
+                        <div class="stat">
                             <span>ورود به خدمت</span>
                             <strong>1996</strong>
                         </div>
@@ -323,60 +317,54 @@
                     </div>
 
                     <p class="description">
-                        جنگندهٔ چندمنظورهٔ سبک سوئدی برای
+                        جنگنده چندمنظوره سبک سوئدی برای
                         مأموریت‌های مختلف طراحی شده است.
                     </p>
 
                     <button onclick="showInfo('JAS 39 Gripen')">
-                        اطلاعات بیشتر
+                        مشاهده اطلاعات
+                        <span>↗</span>
                     </button>
 
                 </div>
-
             </article>
 
         </section>
 
+        <div id="no-results">
+            😕 جنگنده‌ای با این نام پیدا نشد.
+        </div>
+
     </main>
 
 
-    <!-- درباره سایت -->
     <section id="about" class="about">
 
-        <p>ABOUT WARBIRDS</p>
+        <p class="eyebrow">ABOUT WAR BIRDS</p>
 
         <h2>
-            پایگاه اطلاعات
-            <span>هواپیماهای جنگی</span>
+            دنیای <span>هوانوردی نظامی</span>
         </h2>
 
         <p>
-            در این سایت می‌توانید با هواپیماهای جنگی
-            معروف جهان و مشخصات کلی آن‌ها آشنا شوید.
+            یک پروژه ساده برای معرفی هواپیماهای جنگی
+            و آشنایی با مشخصات کلی آن‌ها.
         </p>
 
     </section>
 
 
-    <!-- فوتر -->
     <footer>
 
-        <div class="logo">
-            ✈️ WAR<span>BIRDS</span>
-        </div>
+        <div class="logo">✈ WAR<span>BIRDS</span></div>
 
-        <p>
-            ساخته شده با HTML + CSS + JavaScript
-        </p>
+        <p>ساخته شده با HTML + CSS + JavaScript</p>
 
-        <p>
-            © 2026 Warbirds
-        </p>
+        <p>© 2026 WAR BIRDS</p>
 
     </footer>
 
 
-    <!-- فایل جاوااسکریپت -->
     <script src="script.js"></script>
 
 </body>
