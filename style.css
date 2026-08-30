@@ -1,427 +1,197 @@
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+/* ==========================================
+   پنجره اطلاعات هواپیما
+   ========================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+#aircraft-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: "Vazirmatn", sans-serif;
-    direction: rtl;
-    background: #f5f6f8;
-    color: #202124;
-}
-
-/* هدر */
-
-.navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    height: 72px;
-    padding: 0 6%;
+.modal-overlay {
+    width: 100%;
+    height: 100%;
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: blur(8px);
+
+    animation: modalFade 0.2s ease;
+}
+
+.modal-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
 
     background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
 
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+
+    animation: modalUp 0.25s ease;
 }
 
-.logo {
-    text-decoration: none;
-    color: #202124;
-    font-size: 23px;
-    font-weight: 900;
-}
+.modal-close {
+    position: absolute;
 
-.logo span {
-    color: #ef394e;
-}
+    top: 15px;
+    left: 15px;
 
-.navbar nav {
-    display: flex;
-    gap: 30px;
-}
+    width: 38px;
+    height: 38px;
 
-.navbar nav a {
-    color: #555b66;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
+    border: none;
+    border-radius: 50%;
+
+    background: #f1f2f4;
+
+    color: #555;
+
+    font-size: 25px;
+
+    cursor: pointer;
 
     transition: 0.2s;
 }
 
-.navbar nav a:hover {
-    color: #ef394e;
-}
-
-
-/* بخش اصلی */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-
-    min-height: 470px;
-    padding: 90px 7%;
-
-    display: flex;
-    align-items: center;
-
-    background:
-        radial-gradient(circle at 80% 30%, rgba(239, 57, 78, 0.12), transparent 30%),
-        linear-gradient(135deg, #ffffff, #f1f3f6);
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-
-    max-width: 700px;
-}
-
-.badge {
-    display: inline-block;
-
-    padding: 7px 14px;
-    margin-bottom: 20px;
-
-    border-radius: 30px;
-
-    color: #ef394e;
-    background: #fff0f2;
-
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.2;
-    font-weight: 900;
-
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: #ef394e;
-}
-
-.hero p {
-    max-width: 560px;
-
-    color: #69707d;
-    font-size: 16px;
-
-    margin-bottom: 30px;
-}
-
-.hero-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 13px 23px;
-
-    border-radius: 10px;
-
+.modal-close:hover {
     background: #ef394e;
     color: white;
-
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 800;
-
-    box-shadow: 0 8px 22px rgba(239, 57, 78, 0.2);
-
-    transition: 0.25s;
 }
 
-.hero-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(239, 57, 78, 0.3);
-}
-
-
-/* محتوای اصلی */
-
-main {
-    width: 88%;
-    max-width: 1250px;
-
-    margin: auto;
-    padding: 70px 0;
-}
-
-.section-heading {
+.modal-header {
     display: flex;
-    justify-content: space-between;
-    align-items: end;
+    align-items: center;
+    gap: 15px;
 
-    margin-bottom: 28px;
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid #eeeeee;
 }
 
-.eyebrow {
-    color: #ef394e;
-
-    font-size: 12px;
-    font-weight: 800;
-
-    margin-bottom: 5px;
-}
-
-.section-heading h2 {
-    font-size: 34px;
-    font-weight: 900;
-}
-
-.section-heading h2 span {
-    color: #ef394e;
-}
-
-.aircraft-count {
-    padding: 10px 18px;
-
-    background: white;
-
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-
-    text-align: center;
-}
-
-.aircraft-count strong {
-    display: block;
-
-    color: #ef394e;
-    font-size: 22px;
-}
-
-.aircraft-count small {
-    color: #777;
-}
-
-
-/* جستجو */
-
-.search-box {
-    height: 58px;
+.modal-icon {
+    width: 55px;
+    height: 55px;
 
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: center;
 
-    padding: 0 18px;
-    margin-bottom: 30px;
-
-    background: white;
-
-    border: 1px solid #e1e4e8;
-    border-radius: 10px;
-
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-}
-
-.search-box span {
-    color: #ef394e;
-    font-size: 25px;
-}
-
-.search-box input {
-    width: 100%;
-
-    border: none;
-    outline: none;
-
-    background: transparent;
-
-    font-family: inherit;
-    font-size: 14px;
-
-    color: #333;
-}
-
-.search-box input::placeholder {
-    color: #9aa0a8;
-}
-
-
-/* کارت‌ها */
-
-#aircraft-list {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 20px;
-}
-
-.aircraft-card {
-    overflow: hidden;
-
-    background: white;
-
-    border: 1px solid #e5e7eb;
     border-radius: 14px;
 
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    background: #fff0f2;
 
-    transition: 0.25s;
+    font-size: 26px;
 }
 
-.aircraft-card:hover {
-    transform: translateY(-6px);
-
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+.modal-country {
+    color: #777f8b;
+    font-size: 12px;
 }
 
-
-/* عکس */
-
-.card-image {
-    position: relative;
-
-    height: 220px;
-
-    overflow: hidden;
-
-    background: #e9ecef;
+.modal-header h2 {
+    font-size: 28px;
+    font-weight: 900;
 }
 
-.card-image img {
-    width: 100%;
-    height: 100%;
+.modal-grid {
+    display: grid;
 
-    object-fit: cover;
+    grid-template-columns: 1fr 1fr;
 
-    transition: 0.4s;
+    gap: 12px;
+
+    margin-top: 22px;
 }
 
-.aircraft-card:hover .card-image img {
-    transform: scale(1.04);
+.modal-item {
+    padding: 15px;
+
+    background: #f7f8fa;
+
+    border-radius: 12px;
 }
 
-.generation {
-    position: absolute;
+.modal-item span {
+    display: block;
 
-    top: 12px;
-    right: 12px;
-
-    padding: 5px 10px;
-
-    border-radius: 7px;
-
-    background: rgba(255, 255, 255, 0.93);
-
-    color: #ef394e;
+    color: #8a919c;
 
     font-size: 11px;
-    font-weight: 800;
-}
-
-
-/* اطلاعات کارت */
-
-.card-body {
-    padding: 20px;
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: start;
-}
-
-.country {
-    color: #777f8b;
-
-    font-size: 12px;
 
     margin-bottom: 3px;
 }
 
-.card-top h3 {
-    font-size: 21px;
-    font-weight: 800;
-}
+.modal-item strong {
+    color: #25282d;
 
-.number {
-    color: #d7dbe0;
-
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    margin: 18px 0;
-
-    border-top: 1px solid #edf0f2;
-    border-bottom: 1px solid #edf0f2;
-}
-
-.stat {
-    padding: 12px 8px;
-}
-
-.stat:first-child {
-    border-left: 1px solid #edf0f2;
-}
-
-.stat span {
-    display: block;
-
-    color: #8a919c;
-
-    font-size: 10px;
-}
-
-.stat strong {
     font-size: 14px;
 }
 
-.stat small {
-    color: #8a919c;
-    font-size: 9px;
+.modal-item.full {
+    grid-column: 1 / -1;
 }
 
-.description {
-    min-height: 48px;
+.modal-description {
+    margin-top: 22px;
 
-    color: #707783;
+    padding: 18px;
 
-    font-size: 12px;
+    background: #fff7f8;
 
-    margin-bottom: 17px;
+    border-radius: 12px;
+
+    border-right: 3px solid #ef394e;
 }
 
-.card-body button {
+.modal-description h3 {
+    font-size: 15px;
+
+    margin-bottom: 7px;
+
+    color: #ef394e;
+}
+
+.modal-description p {
+    color: #666e79;
+
+    font-size: 13px;
+
+    line-height: 2;
+}
+
+.modal-ok {
     width: 100%;
 
-    padding: 11px;
+    margin-top: 20px;
+
+    padding: 13px;
 
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
 
-    background: #fff0f2;
-    color: #ef394e;
+    background: #ef394e;
+
+    color: white;
 
     font-family: inherit;
-    font-size: 13px;
+
+    font-size: 14px;
     font-weight: 800;
 
     cursor: pointer;
@@ -429,142 +199,60 @@ main {
     transition: 0.2s;
 }
 
-.card-body button:hover {
-    background: #ef394e;
-    color: white;
+.modal-ok:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(239, 57, 78, 0.25);
 }
 
 
-/* نتیجه جستجو */
+@keyframes modalFade {
 
-#no-results {
-    display: none;
+    from {
+        opacity: 0;
+    }
 
-    padding: 60px;
+    to {
+        opacity: 1;
+    }
 
-    text-align: center;
-
-    color: #888;
 }
 
 
-/* درباره */
+@keyframes modalUp {
 
-.about {
-    padding: 80px 7%;
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
 
-    text-align: center;
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 
-    background: white;
-
-    border-top: 1px solid #e5e7eb;
-}
-
-.about h2 {
-    font-size: 35px;
-    font-weight: 900;
-
-    margin: 8px 0 12px;
-}
-
-.about h2 span {
-    color: #ef394e;
-}
-
-.about > p:last-child {
-    color: #777f8b;
-    font-size: 14px;
 }
 
 
-/* فوتر */
+@media (max-width: 550px) {
 
-footer {
-    padding: 35px 7%;
+    .modal-box {
+        padding: 22px;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: #202124;
-
-    color: #aeb3bb;
-
-    font-size: 12px;
-}
-
-footer .logo {
-    color: white;
-}
-
-
-/* موبایل */
-
-@media (max-width: 950px) {
-
-    #aircraft-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 650px) {
-
-    .navbar {
-        padding: 0 5%;
+        border-radius: 16px;
     }
 
-    .navbar nav {
-        gap: 12px;
+    .modal-header h2 {
+        font-size: 22px;
     }
 
-    .navbar nav a {
-        font-size: 11px;
-    }
-
-    .hero {
-        min-height: 420px;
-        padding: 70px 7%;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-    }
-
-    main {
-        width: 92%;
-    }
-
-    .section-heading {
-        align-items: start;
-    }
-
-    .section-heading h2 {
-        font-size: 28px;
-    }
-
-    #aircraft-list {
+    .modal-grid {
         grid-template-columns: 1fr;
     }
 
-    footer {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-    }
-}
-
-@media (max-width: 430px) {
-
-    .navbar nav {
-        display: none;
+    .modal-item.full {
+        grid-column: auto;
     }
 
-    .hero h1 {
-        font-size: 35px;
-    }
-
-    .card-image {
-        height: 210px;
-    }
 }
 ```
